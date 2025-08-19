@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', 'Montserrat', sans-serif;
+      background: url('https://chinmayavvdelhi.ac.in/assets/gallery/27.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      min-height: 100vh;
+      animation: fadeInBg 1.5s;
+    }
+    @keyframes fadeInBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .top-strip {
+      width: 100%;
+      background: #192f6a;
+      padding: 0.7rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+      border-bottom: 2px solid #fff;
+    }
+    .top-strip-left {
+      display: flex;
+      align-items: center;
+    }
+    .top-strip-left img {
+      height: 40px;
+      width: 40px;
+      object-fit: contain;
+      border-radius: 8px;
+      margin-right: 1rem;
+      background: #fff;
+      border: 2px solid #fff;
+    }
+    .top-strip-left span {
+      color: #fff;
+      font-family: 'Montserrat',sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .top-strip-right {
+      color: #fff;
+      font-family: 'Montserrat',sans-serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    header {
+      width: 100%;
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 4px 16px rgba(25,47,106,0.08);
+      padding: 1.5rem 2rem 1rem 2rem;
+      text-align: center;
+      border-radius: 0 0 24px 24px;
+      animation: slideDown 1s;
+      margin-bottom: 0.5rem;
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    header h1 {
+      font-family: 'Montserrat', sans-serif;
+      color: #192f6a;
+      font-size: 2.2rem;
+      margin: 0 0 0.5rem 0;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #192f6a;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+    nav ul li a::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 2px;
+      background: #192f6a;
+      transition: width .3s;
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+    }
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+    nav ul li a:hover {
+      color: #3b5998;
+    }
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: rgba(255,255,255,0.18);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(25,47,106,0.12);
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      animation: fadeInMain 1.2s;
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    @keyframes fadeInMain {
+      from { opacity: 0; transform: scale(0.98);}
+      to { opacity: 1; transform: scale(1);}
+    }
+    section {
+      flex: 1 1 350px;
+      margin-bottom: 2rem;
+      background: #f7f8fa;
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 2px 12px rgba(25,47,106,0.07);
+      animation: fadeInSection 1.2s;
+    }
+    @keyframes fadeInSection {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    section h2 {
+      color: #192f6a;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+    #showBooksBtn {
+      padding: 1.1rem 2.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(90deg,#192f6a,#3b5998);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(25,47,106,0.13);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      margin-bottom: 1.5rem;
+      animation: popIn 0.7s;
+    }
+    #showBooksBtn:hover {
+      background: linear-gradient(90deg,#3b5998,#192f6a);
+      transform: scale(1.07);
+    }
+    #resourceList {
+      display: none;
+      margin-top: 1rem;
+      animation: fadeInList 1s;
+    }
+    @keyframes fadeInList {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    #booksList li {
+      padding: 0.7rem 1rem;
+      margin-bottom: 0.5rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 6px rgba(25,47,106,0.07);
+      font-size: 1.05rem;
+      color: #333;
+      transition: box-shadow 0.2s, transform 0.2s;
+      animation: popIn 0.7s;
+    }
+    #booksList li:hover {
+      box-shadow: 0 4px 16px rgba(25,47,106,0.15);
+      transform: scale(1.03);
+      background: #e6e8fa;
+    }
+    #userInfo {
+      text-align: left;
+      padding: 1rem;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(25,47,106,0.09);
+      font-size: 1rem;
+      animation: popIn 0.7s;
+    }
+    #logoutBtn {
+      cursor: pointer;
+      color: #e74c3c !important;
+      font-weight: 700;
+    }
+    footer {
+      width: 100%;
+      background: rgba(255,255,255,0.18);
+      color: #192f6a;
+      font-size: 1rem;
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -2px 12px rgba(25,47,106,0.08);
+      margin-top: 2rem;
+      padding: 1.2rem 2rem;
+      text-align: center;
+      animation: fadeInFooter 1.2s;
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    @keyframes fadeInFooter {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @media (max-width: 900px) {
+      main {
+        flex-direction: column;
+        padding: 1rem;
+      }
+      section {
+        margin-bottom: 1.5rem;
+      }
+      #booksList li {
+        font-size: 0.98rem;
+        padding: 0.5rem 0.7rem;
+      }
+    }
+    .committee-card {
+      background: rgba(255,255,255,0.35); /* More visible glass effect */
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(25,47,106,0.13);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+      max-width: 220px;
+      backdrop-filter: blur(8px) saturate(180%);
+      -webkit-backdrop-filter: blur(8px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.25);
+      animation: fadeInCommittee 0.7s;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .committee-card img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 0.7rem;
+      border: 2px solid #192f6a;
+      background: #fff;
+    }
+    .committee-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #192f6a;
+      margin-bottom: 0.1rem;
+      font-family: 'Montserrat',sans-serif;
+      text-align: center;
+    }
+    .committee-post {
+      font-size: 0.95rem;
+      color: #3b5998;
+      margin-bottom: 0.3rem;
+      font-family: 'Montserrat',sans-serif;
+      text-align: center;
+    }
+    .committee-quote {
+      font-size: 0.95rem;
+      color: #222;
+      font-style: italic;
+      margin-bottom: 0.1rem;
+      font-family: 'Roboto',sans-serif;
+      text-align: center;
+    }
+    @keyframes fadeInCommittee {
+      from { opacity: 0; transform: scale(0.95);}
+      to { opacity: 1; transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <!-- Firebase scripts -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script>
+    // Your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyAcGIK6JcaZkqFUxXBKITTIfFgucFU9P0A",
+      authDomain: "cvvvlibrary.firebaseapp.com",
+      projectId: "cvvvlibrary",
+      storageBucket: "cvvvlibrary.firebasestorage.app",
+      messagingSenderId: "928003161803",
+      appId: "1:928003161803:web:37228ee602ac889c5f254e",
+      measurementId: "G-3CC3DZQKFF"
+    };
+    firebase.initializeApp(firebaseConfig);
+
+    // Redirect to login if not authenticated
+    firebase.auth().onAuthStateChanged(function(user) {
+      if (!user) {
+        window.location.replace("../../school-lib.html"); // path to your login page
+      }
+    });
+  </script>
+
+  <!-- Top strip with logo, title, greeting, and wishlist icon -->
+  <div class="top-strip" id="topStrip">
+    <div class="top-strip-left" id="topStripLeft">
+      <img src="https://www.chinmayavvdelhi.ac.in/static/logo-1d4956762987341923215db4871e88b4.png"
+           alt="School Logo" id="schoolLogo">
+      <span id="libraryText">Library</span>
+    </div>
+    <div class="top-strip-right" style="display: flex; align-items: center; gap: 1.2rem;">
+      <span>
+        Hari Om! <span id="studentName"></span>
+      </span>
+      <a href="wishlist.html" title="View Wishlist" style="position:relative;display:flex;align-items:center;">
+        <svg id="wishlistIcon" xmlns="http://www.w3.org/2000/svg" height="28" width="28" viewBox="0 0 24 24" fill="#fff" style="margin-left:0.5rem;cursor:pointer;">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span id="wishlistCount" style="position:absolute;top:-8px;right:-8px;background:#e74c3c;color:#fff;font-size:0.85rem;font-weight:700;border-radius:50%;padding:2px 7px;min-width:22px;text-align:center;">0</span>
+      </a>
+    </div>
+  </div>
+  <header style="
+    width:100%;
+    background: rgba(255,255,255,0.18);
+    box-shadow: 0 4px 16px rgba(25,47,106,0.08);
+    padding: 1.5rem 2rem 1rem 2rem;
+    text-align: center;
+    border-radius: 0 0 24px 24px;
+    animation: slideDown 1s;
+    margin-bottom: 0.5rem;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.25);
+  ">
+    <h1 style="font-family:'Montserrat',sans-serif;color:#192f6a;font-size:2.2rem;margin:0 0 0.5rem 0;letter-spacing:1px;">
+      Welcome to the Library Dashboard
+    </h1>
+    <nav>
+      <ul style="list-style:none;padding:0;margin:0;display:flex;justify-content:center;gap:2rem;">
+        <li><a href="#resources" style="text-decoration:none;color:#192f6a;font-weight:600;font-size:1.1rem;transition:color 0.2s;position:relative;">Library Resources</a></li>
+        <li><a href="#profile" style="text-decoration:none;color:#192f6a;font-weight:600;font-size:1.1rem;transition:color 0.2s;position:relative;">My Profile</a></li>
+        <li><a href="#logout" id="logoutBtn" style="text-decoration:none;color:#192f6a;font-weight:600;font-size:1.1rem;transition:color 0.2s;position:relative;">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main style="display: flex; flex-direction: column; align-items: center; min-height: 60vh;">
+    <section id="mainActions" style="
+      background: rgba(255,255,255,0.35);
+      border-radius: 32px;
+      box-shadow: 0 8px 32px rgba(25,47,106,0.13);
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      max-width: 420px;
+      width: 100%;
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.25);
+      margin-bottom: 3rem;
+    ">
+      <h2 style="color:#192f6a;font-family:'Montserrat',sans-serif;font-size:2rem;margin-bottom:1.5rem;text-align:center;">Library Actions</h2>
+      <a href="books.html" style="text-decoration:none;width:100%;">
+        <button id="showBooksBtn" type="button" style="width:100%;">
+          Show Books Available
+        </button>
+      </a>
+      <a href="request.html" style="text-decoration:none;width:100%;">
+        <button type="button" style="width:100%;padding:1.1rem 2.5rem;font-size:1.25rem;font-weight:700;background:linear-gradient(90deg,#192f6a,#3b5998);color:#fff;border:none;border-radius:12px;box-shadow:0 4px 16px rgba(25,47,106,0.13);cursor:pointer;transition:background 0.2s,transform 0.2s;margin-bottom:1.5rem;">
+          Request Books
+        </button>
+      </a>
+      <a href="feedback.html" style="text-decoration:none;width:100%;">
+        <button type="button" style="width:100%;padding:1.1rem 2.5rem;font-size:1.25rem;font-weight:700;background:linear-gradient(90deg,#192f6a,#3b5998);color:#fff;border:none;border-radius:12px;box-shadow:0 4px 16px rgba(25,47,106,0.13);cursor:pointer;transition:background 0.2s,transform 0.2s;">
+          Feedback
+        </button>
+      </a>
+    </section>
+    <!-- Meet the Library Committee Section stays below -->
+    <section id="committee" style="margin-top:2rem;">
+      <h2 style="text-align:center;color:#192f6a;font-family:'Montserrat',sans-serif;">Meet the Library Committee</h2>
+      <div class="committee-slideshow" id="committeeSlideshow" style="display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;justify-content:center;align-items:center;min-height:180px;background:none;box-shadow:none;border:none;">
+        <!-- Slides will be injected here -->
+      </div>
+    </section>
+  </main>
+  <footer style="
+    width: 100%;
+    background: rgba(255,255,255,0.18);
+    color: #192f6a;
+    font-size: 1rem;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -2px 12px rgba(25,47,106,0.08);
+    margin-top: 2rem;
+    padding: 1.2rem 2rem;
+    text-align: center;
+    animation: fadeInFooter 1.2s;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.25);
+  ">
+    <p>&copy; 2023 CVVV Library. All rights reserved.</p>
+  </footer>
+  <script src="js/dashboard.js"></script>
+  <script>
+    // Student name logic
+    function getStudentName(email) {
+      if (!email) return '';
+      let name = email.split('@')[0];
+      name = name.replace(/[0-9.]/g, '');
+      return name.charAt(0).toUpperCase() + name.slice(1);
+    }
+    let userEmail = localStorage.getItem('userEmail') || 'utkarsh6609@chinmayavvdelhi.ac.in';
+    document.getElementById('studentName').textContent = getStudentName(userEmail);
+
+    // Shrink top strip on scroll
+    window.addEventListener('scroll', function() {
+      const topStrip = document.getElementById('topStrip');
+      const logo = document.getElementById('schoolLogo');
+      const libraryText = document.getElementById('libraryText');
+      if (window.scrollY > 60) {
+        topStrip.style.padding = "0.3rem 1.2rem";
+        topStrip.style.transition = "padding 0.3s, background 0.3s";
+        logo.style.height = "28px";
+        logo.style.width = "28px";
+        logo.style.transition = "height 0.3s, width 0.3s";
+        libraryText.style.fontSize = "1.1rem";
+        libraryText.style.transition = "font-size 0.3s";
+      } else {
+        topStrip.style.padding = "0.7rem 2rem";
+        logo.style.height = "40px";
+        logo.style.width = "40px";
+        libraryText.style.fontSize = "1.3rem";
+      }
+    });
+
+    // Committee data
+    const committeeMembers = [
+      {
+        name: "Utkarsh Sharma",
+        post: "President",
+        quote: "Books are the quietest and most constant of friends.",
+        img: "https://randomuser.me/api/portraits/men/32.jpg"
+      },
+      {
+        name: "Aarav Gupta",
+        post: "Vice President",
+        quote: "A library is not a luxury but one of the necessities of life.",
+        img: "https://randomuser.me/api/portraits/men/45.jpg"
+      },
+      {
+        name: "Ishita Verma",
+        post: "Secretary",
+        quote: "Reading gives us someplace to go when we have to stay where we are.",
+        img: "https://randomuser.me/api/portraits/women/65.jpg"
+      },
+      {
+        name: "Riya Singh",
+        post: "Member",
+        quote: "Libraries store the energy that fuels the imagination.",
+        img: "https://randomuser.me/api/portraits/women/44.jpg"
+      },
+      {
+        name: "Kabir Mehra",
+        post: "Treasurer",
+        quote: "A book is a dream that you hold in your hand.",
+        img: "https://randomuser.me/api/portraits/men/51.jpg"
+      },
+      {
+        name: "Simran Kaur",
+        post: "Member",
+        quote: "Today a reader, tomorrow a leader.",
+        img: "https://randomuser.me/api/portraits/women/52.jpg"
+      },
+      {
+        name: "Rahul Jain",
+        post: "Member",
+        quote: "Libraries are full of ideas – perhaps the most dangerous and powerful of all weapons.",
+        img: "https://randomuser.me/api/portraits/men/53.jpg"
+      },
+      {
+        name: "Ananya Roy",
+        post: "Member",
+        quote: "When in doubt go to the library.",
+        img: "https://randomuser.me/api/portraits/women/54.jpg"
+      }
+    ];
+
+    let currentSlide = 0; // 0 for first 4, 1 for next 4
+    const slideshow = document.getElementById('committeeSlideshow');
+
+    function showCommitteeSlide(slideIdx) {
+      slideshow.innerHTML = '';
+      const startIdx = slideIdx * 4;
+      const endIdx = Math.min(startIdx + 4, committeeMembers.length);
+      for (let i = startIdx; i < endIdx; i++) {
+        const member = committeeMembers[i];
+        const card = document.createElement('div');
+        card.className = 'committee-card';
+        card.innerHTML = `
+          <img src="${member.img}" alt="${member.name}">
+          <div class="committee-name">${member.name}</div>
+          <div class="committee-post">${member.post}</div>
+          <div class="committee-quote">"${member.quote}"</div>
+        `;
+        slideshow.appendChild(card);
+      }
+    }
+
+    // Auto slideshow only
+    let committeeInterval;
+    function startCommitteeSlideshow() {
+      committeeInterval = setInterval(() => {
+        currentSlide = (currentSlide + 1) % Math.ceil(committeeMembers.length / 4);
+        showCommitteeSlide(currentSlide);
+      }, 4000);
+    }
+    function stopCommitteeSlideshow() {
+      clearInterval(committeeInterval);
+    }
+
+    // Show section when scrolled down
+    window.addEventListener('scroll', function() {
+      const committeeSection = document.getElementById('committee');
+      if (window.scrollY > 200) {
+        committeeSection.style.opacity = '1';
+        committeeSection.style.transition = 'opacity 0.7s';
+      } else {
+        committeeSection.style.opacity = '0';
+        committeeSection.style.transition = 'opacity 0.7s';
+      }
+    });
+
+    // Initial setup
+    document.addEventListener('DOMContentLoaded', function() {
+      showCommitteeSlide(currentSlide);
+      startCommitteeSlideshow();
+
+      // Pause on hover
+      slideshow.onmouseenter = stopCommitteeSlideshow;
+      slideshow.onmouseleave = startCommitteeSlideshow;
+
+      // Hide initially
+      document.getElementById('committee').style.opacity = '0';
+
+      // Fix logout button event after DOM is ready
+      var logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('userEmail');
+          window.location.replace("../../school-lib.html");
+        });
+      }
+    });
+
+    // Example wishlist for profile
+    const wishlistBooks = [
+      "Harry Potter and the Philosopher's Stone",
+      "Atomic Habits",
+      "Wings of Fire"
+    ];
+    const wishlistProfile = document.getElementById('wishlistProfile');
+    wishlistProfile.innerHTML = '';
+    wishlistBooks.forEach(book => {
+      const li = document.createElement('li');
+      li.textContent = book;
+      wishlistProfile.appendChild(li);
+    });
+
+    // Wishlist logic using localStorage
+    function getWishlist() {
+      return JSON.parse(localStorage.getItem('wishlistBooks')) || [];
+    }
+    function setWishlist(arr) {
+      localStorage.setItem('wishlistBooks', JSON.stringify(arr));
+    }
+    function updateWishlistCount() {
+      document.getElementById('wishlistCount').textContent = getWishlist().length;
+    }
+    // Call this after adding/removing wishlist items anywhere
+    updateWishlistCount();
+
+    // Example: Add to wishlist (call this from your books page when user clicks "Add to Wishlist")
+    // function addToWishlist(bookTitle) {
+    //   let wishlist = getWishlist();
+    //   if (!wishlist.includes(bookTitle)) {
+    //     wishlist.push(bookTitle);
+    //     setWishlist(wishlist);
+    //     updateWishlistCount();
+    //   }
+    // }
+
+    // Example: Remove from wishlist
+    // function removeFromWishlist(bookTitle) {
+    //   let wishlist = getWishlist().filter(item => item !== bookTitle);
+    //   setWishlist(wishlist);
+    //   updateWishlistCount();
+    // }
+  </script>
+</body>
+</html>

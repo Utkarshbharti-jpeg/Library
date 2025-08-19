@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script>
+    // Your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyAcGIK6JcaZkqFUxXBKITTIfFgucFU9P0A",
+      authDomain: "cvvvlibrary.firebaseapp.com",
+      projectId: "cvvvlibrary",
+      storageBucket: "cvvvlibrary.firebasestorage.app",
+      messagingSenderId: "928003161803",
+      appId: "1:928003161803:web:37228ee602ac889c5f254e",
+      measurementId: "G-3CC3DZQKFF"
+    };
+    firebase.initializeApp(firebaseConfig);
+
+    // Redirect to login if not authenticated
+    firebase.auth().onAuthStateChanged(function(user) {
+      if (!user) {
+        window.location.replace("../../school-lib.html"); // path to your login page
+      }
+    });
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Welcome to the Library Dashboard</h1>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Home</a></li>
+        <li><a href="logout.html">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section id="user-info">
+      <h2>User Information</h2>
+      <p id="user-name">Hello, [User Name]</p>
+    </section>
+    <section id="library-resources">
+      <h2>Library Resources</h2>
+      <div id="resources-list">
+        <!-- Dynamic content will be loaded here -->
+      </div>
+    </section>
+  </main>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
